@@ -1,0 +1,1164 @@
+/* PRD 八 - 交互微动效规范 + 全局样式 */
+/* 气质：轻柔、安静、不打扰 */
+
+/* ===== 重置与基础 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #2c2c2c;
+  background: #fff;
+}
+
+#app {
+  height: 100%;
+}
+
+button {
+  min-height: 44px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  background: none;
+}
+
+/* ===== 捕获页布局 (PRD 4.2.1) ===== */
+.capture-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.capture-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  flex-shrink: 0;
+}
+
+.header-left-btn {
+  font-size: 13px;
+  color: #c8c8c8;
+  cursor: pointer;
+  padding: 8px 0;
+  letter-spacing: 1px;
+}
+
+.logo {
+  font-size: 18px;
+  font-weight: 500;
+  color: #b0b0b0;
+  letter-spacing: 3px;
+}
+
+.nav-link {
+  font-size: 13px;
+  color: #c8c8c8;
+  background: none;
+  min-height: auto;
+  padding: 8px 0;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.capture-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px;
+  padding-top: 20vh;
+  min-height: 0;
+}
+
+.capture-textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 17px;
+  line-height: 2;
+  color: #2c2c2c;
+  background: transparent;
+  font-family: inherit;
+  max-height: 60vh;
+  flex: 1;
+}
+
+.capture-textarea::placeholder {
+  color: #d5d5d5;
+  font-weight: 300;
+}
+
+.capture-footer {
+  flex-shrink: 0;
+  padding: 20px 24px;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+/* PRD 4.2.5 - 提交按钮 */
+.submit-btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 26px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #999;
+  background: transparent;
+  border: 1.5px solid #e8e8e8;
+  letter-spacing: 2px;
+  transition: all 300ms ease-out;
+}
+
+.submit-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.submit-btn:not(:disabled) {
+  color: #555;
+  border-color: #d0d0d0;
+}
+
+.submit-btn:not(:disabled):active {
+  background: #fafafa;
+  border-color: #bbb;
+}
+
+/* ===== 底部反馈提示 (PRD 4.2.2 状态3) ===== */
+.feedback-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  padding: 18px 24px;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.feedback-text {
+  font-size: 14px;
+  color: #b0b0b0;
+  pointer-events: auto;
+  letter-spacing: 0.5px;
+}
+
+/* PRD 八 -「留住了 ✓」动效 */
+.feedback-enter {
+  animation: feedbackIn 400ms ease-out forwards;
+}
+
+@keyframes feedbackIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.feedback-exit {
+  animation: feedbackOut 600ms ease-in forwards;
+}
+
+@keyframes feedbackOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-4px); }
+}
+
+/* PRD 八 -「收到了」接住模式：停留更久 */
+.hold-response {
+  color: #999;
+  font-size: 15px;
+}
+
+/* ===== AI回应卡片 (PRD 4.2.3) ===== */
+.card-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+}
+
+.ai-response-card {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 28px 24px;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+  box-shadow: 0 -2px 24px rgba(0, 0, 0, 0.04);
+}
+
+/* PRD 八 - AI卡片出现动效 */
+.card-enter {
+  animation: cardSlideIn 500ms ease-out forwards;
+}
+
+@keyframes cardSlideIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-exit {
+  animation: cardSlideOut 300ms ease-in forwards;
+}
+
+@keyframes cardSlideOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(8px); }
+}
+
+.card-content {
+  margin-bottom: 24px;
+}
+
+.card-ai-response {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #2c2c2c;
+  letter-spacing: 0.3px;
+}
+
+.safety-text {
+  color: #c0392b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hold-text {
+  color: #999;
+  font-size: 17px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.card-match-hint {
+  font-size: 13px;
+  color: #b8b8b8;
+  margin-top: 14px;
+  line-height: 1.7;
+  letter-spacing: 0.3px;
+}
+
+/* PRD 4.2.3 - 三按钮 */
+.card-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.card-actions.single {
+  justify-content: center;
+}
+
+.card-btn {
+  flex: 1;
+  height: 46px;
+  border-radius: 23px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  transition: all 200ms ease-out;
+}
+
+.card-btn.confirm {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+.card-btn.confirm:active {
+  background: #444;
+}
+
+.card-btn.deny {
+  background: transparent;
+  color: #aaa;
+  border: 1.5px solid #e8e8e8;
+}
+
+.card-btn.deny:active {
+  background: #fafafa;
+}
+
+.card-btn.expand {
+  background: transparent;
+  color: #888;
+  border: 1.5px solid #ddd;
+}
+
+.card-btn.expand:active {
+  background: #f8f8f8;
+  border-color: #ccc;
+}
+
+.card-btn.dismiss-only {
+  flex: 0 0 auto;
+  padding: 0 28px;
+  background: #2c2c2c;
+  color: #fff;
+}
+
+/* 「不是这样」展开的输入框 */
+.denial-input-area {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+  animation: denialExpand 400ms ease-out forwards;
+}
+
+@keyframes denialExpand {
+  from { opacity: 0; max-height: 0; margin-top: 0; }
+  to { opacity: 1; max-height: 60px; margin-top: 4px; }
+}
+
+.denial-input {
+  flex: 1;
+  height: 42px;
+  border: 1.5px solid #eee;
+  border-radius: 21px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  color: #2c2c2c;
+}
+
+.denial-input:focus {
+  border-color: #ccc;
+}
+
+.denial-input::placeholder {
+  color: #d0d0d0;
+}
+
+.denial-submit-btn {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 13px;
+  background: #2c2c2c;
+  color: #fff;
+  border-radius: 21px;
+}
+
+/* PRD 八 - 确认后「记住了 ✓」 */
+.card-feedback-done {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.done-text {
+  font-size: 14px;
+  color: #b0b0b0;
+  letter-spacing: 1px;
+}
+
+.done-enter {
+  animation: feedbackIn 400ms ease-out forwards;
+}
+
+/* ===== 深度对话 (PRD 4.2.4) ===== */
+.conversation-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.conversation-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 0;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 5;
+}
+
+.conversation-end-btn {
+  font-size: 13px;
+  color: #c8c8c8;
+  min-height: 36px;
+  padding: 0 12px;
+  letter-spacing: 0.5px;
+}
+
+.conversation-end-btn:active {
+  color: #999;
+}
+
+.conversation-origin {
+  padding: 16px 0;
+  border-bottom: 1px solid #f5f5f5;
+  margin-bottom: 8px;
+}
+
+.origin-label {
+  font-size: 12px;
+  color: #d0d0d0;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.origin-content {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #2c2c2c;
+}
+
+/* 对话气泡 */
+.chat-bubble {
+  max-width: 85%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.8;
+  animation: bubbleIn 400ms ease-out forwards;
+}
+
+@keyframes bubbleIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bubble-user {
+  align-self: flex-end;
+  background: #2c2c2c;
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+
+.bubble-ai {
+  align-self: flex-start;
+  background: #f6f6f6;
+  color: #2c2c2c;
+  border-bottom-left-radius: 6px;
+}
+
+.bubble-thinking {
+  color: #ccc;
+}
+
+.thinking-dots {
+  display: inline-block;
+  animation: dotsFlash 1.2s infinite;
+  letter-spacing: 3px;
+}
+
+@keyframes dotsFlash {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* 对话底部输入栏 */
+.conversation-footer {
+  flex-shrink: 0;
+  padding: 12px 24px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+  border-top: 1px solid #f5f5f5;
+}
+
+.conversation-input-wrap {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.conversation-input {
+  flex: 1;
+  height: 44px;
+  border: 1.5px solid #eee;
+  border-radius: 22px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  color: #2c2c2c;
+  transition: border-color 200ms;
+}
+
+.conversation-input:focus {
+  border-color: #ccc;
+}
+
+.conversation-input::placeholder {
+  color: #d5d5d5;
+}
+
+.conversation-send-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+  background: #2c2c2c;
+  color: #fff;
+  border-radius: 22px;
+  letter-spacing: 1px;
+  transition: opacity 200ms;
+}
+
+.conversation-send-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ===== 历史记录页 (PRD 七) ===== */
+.records-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.records-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  flex-shrink: 0;
+}
+
+.back-link {
+  font-size: 13px;
+  color: #c8c8c8;
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+.header-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #b0b0b0;
+  letter-spacing: 2px;
+}
+
+.header-placeholder {
+  width: 40px;
+}
+
+.records-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 24px 24px;
+}
+
+.empty-state {
+  text-align: center;
+  color: #d5d5d5;
+  font-size: 14px;
+  margin-top: 30vh;
+  letter-spacing: 0.5px;
+}
+
+.record-item {
+  padding: 18px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-content {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #2c2c2c;
+  margin-bottom: 8px;
+}
+
+.record-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.record-time {
+  font-size: 12px;
+  color: #d0d0d0;
+}
+
+.record-theme {
+  font-size: 11px;
+  color: #bbb;
+  background: #fafafa;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.record-ai-summary {
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #fafafa;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.ai-summary-label {
+  font-size: 11px;
+  color: #c8c8c8;
+  margin-bottom: 4px;
+  letter-spacing: 0.5px;
+}
+
+.ai-summary-text {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.6;
+}
+
+.relation-tag {
+  font-size: 11px;
+  color: #aaa;
+  background: #f5f5f5;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+/* 认知卡片展示 */
+.cognitive-card-display {
+  margin-top: 10px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, #fafaf8, #f8f8fa);
+  border-radius: 12px;
+  border-left: 3px solid #e8e8e8;
+}
+
+.cognitive-card-label {
+  font-size: 11px;
+  color: #c8c8c8;
+  margin-bottom: 4px;
+}
+
+.cognitive-card-text {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* ===== 视图切换 ===== */
+.view-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 24px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.view-tab {
+  flex: 1;
+  height: 38px;
+  min-height: 38px;
+  font-size: 13px;
+  color: #c8c8c8;
+  background: transparent;
+  border: 1.5px solid #eee;
+  letter-spacing: 1px;
+  transition: all 200ms ease-out;
+}
+
+.view-tab:first-child {
+  border-radius: 19px 0 0 19px;
+  border-right: none;
+}
+
+.view-tab:last-child {
+  border-radius: 0 19px 19px 0;
+}
+
+.view-tab.active {
+  background: #2c2c2c;
+  color: #fff;
+  border-color: #2c2c2c;
+}
+
+/* ===== 主题轨迹视图 ===== */
+.theme-group {
+  margin-bottom: 32px;
+}
+
+.theme-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.theme-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #2c2c2c;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+.theme-delete-btn {
+  font-size: 11px;
+  color: #ddd;
+  min-height: auto;
+  padding: 4px 8px;
+}
+
+.theme-delete-btn:active {
+  color: #999;
+}
+
+.theme-rename {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.rename-input {
+  flex: 1;
+  height: 36px;
+  border: 1.5px solid #eee;
+  border-radius: 18px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  color: #2c2c2c;
+}
+
+.rename-input:focus {
+  border-color: #ccc;
+}
+
+.rename-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+  background: #2c2c2c;
+  color: #fff;
+  border-radius: 18px;
+}
+
+.rename-cancel-btn {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 12px;
+  background: transparent;
+  color: #bbb;
+  border: 1.5px solid #eee;
+  border-radius: 18px;
+}
+
+.theme-record {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 0;
+  padding-left: 8px;
+  border-left: 1.5px solid #f0f0f0;
+  margin-left: 6px;
+}
+
+.theme-record-date {
+  font-size: 12px;
+  color: #d0d0d0;
+  flex-shrink: 0;
+  width: 52px;
+}
+
+.theme-record-content {
+  font-size: 14px;
+  color: #2c2c2c;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.unbind-btn {
+  font-size: 11px;
+  color: #e0e0e0;
+  min-height: auto;
+  padding: 2px 6px;
+  flex-shrink: 0;
+}
+
+.unbind-btn:active {
+  color: #999;
+}
+
+/* ===== 认知镜页面 (PRD 7.2) ===== */
+.mirror-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.mirror-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 24px 40px;
+}
+
+.mirror-section {
+  margin-bottom: 36px;
+}
+
+.mirror-section-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #b0b0b0;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.mirror-empty {
+  font-size: 13px;
+  color: #d5d5d5;
+  padding: 12px 0;
+}
+
+/* 主题列表 */
+.mirror-theme-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f8f8f8;
+  cursor: pointer;
+}
+
+.mirror-theme-name {
+  font-size: 14px;
+  color: #2c2c2c;
+}
+
+.mirror-theme-meta {
+  font-size: 12px;
+  color: #d0d0d0;
+}
+
+.dormant-tag {
+  font-size: 11px;
+  color: #ccc;
+  background: #fafafa;
+  padding: 2px 6px;
+  border-radius: 8px;
+  margin-left: 6px;
+}
+
+/* 演变轨迹 */
+.mirror-evolution-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #f8f8f8;
+}
+
+.evolution-label {
+  font-size: 12px;
+  color: #c8c8c8;
+  margin-bottom: 6px;
+}
+
+.evolution-trajectory {
+  font-size: 14px;
+  color: #2c2c2c;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+/* 观察列表 */
+.mirror-observation-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #f8f8f8;
+}
+
+.observation-content {
+  font-size: 14px;
+  color: #2c2c2c;
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+
+.observation-meta {
+  font-size: 12px;
+  color: #d0d0d0;
+  margin-bottom: 10px;
+}
+
+/* 校准按钮 */
+.calibrate-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.calibrate-btn {
+  min-height: 32px;
+  padding: 0 14px;
+  font-size: 12px;
+  border-radius: 16px;
+  letter-spacing: 0.5px;
+}
+
+.calibrate-btn.accurate {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+.calibrate-btn.inaccurate {
+  background: transparent;
+  color: #bbb;
+  border: 1.5px solid #eee;
+}
+
+.calibrate-btn.confirmed {
+  background: #f0f0f0;
+  color: #999;
+  cursor: default;
+}
+
+/* ===== INSIGHT_REACHED 光点信号 ===== */
+.insight-signal-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 0 8px;
+  animation: insightFadeIn 1.2s ease-out forwards;
+}
+
+@keyframes insightFadeIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.insight-signal-btn {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  min-height: 52px;
+  border-radius: 50%;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.insight-orb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #ffecd2, #f5c77e, #e8a849);
+  box-shadow: 0 0 16px rgba(245, 199, 126, 0.5), 0 0 32px rgba(245, 199, 126, 0.2);
+  animation: orbBreathe 2.4s ease-in-out infinite;
+}
+
+@keyframes orbBreathe {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 16px rgba(245, 199, 126, 0.5), 0 0 32px rgba(245, 199, 126, 0.2); }
+  50% { transform: scale(1.15); box-shadow: 0 0 24px rgba(245, 199, 126, 0.7), 0 0 48px rgba(245, 199, 126, 0.3); }
+}
+
+.insight-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.insight-ring svg {
+  width: 100%;
+  height: 100%;
+}
+
+.insight-ring circle {
+  fill: none;
+  stroke: rgba(245, 199, 126, 0.6);
+  stroke-width: 2;
+  stroke-dasharray: 138.23;
+  stroke-dashoffset: 138.23;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.insight-signal-label {
+  font-size: 11px;
+  color: #ccc;
+  letter-spacing: 1px;
+}
+
+/* ===== 回响卡场景 ===== */
+.echo-card-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.echo-card-scene.entering {
+  animation: echoSceneFadeIn 1.2s ease-out forwards;
+}
+
+.echo-card-scene.exiting {
+  animation: echoSceneFadeOut 800ms ease-in forwards;
+}
+
+@keyframes echoSceneFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes echoSceneFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.echo-card-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 60%, rgba(255, 236, 210, 0.5), transparent 65%),
+    radial-gradient(ellipse at 70% 40%, rgba(245, 220, 185, 0.4), transparent 55%),
+    radial-gradient(ellipse at 50% 80%, rgba(240, 210, 170, 0.3), transparent 50%),
+    linear-gradient(165deg, #2a2520 0%, #1e1c18 40%, #2a2420 100%);
+}
+
+.echo-bokeh {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0;
+  animation: bokehFloat 6s ease-in-out infinite;
+}
+
+.echo-bk1 {
+  width: 120px;
+  height: 120px;
+  top: 20%;
+  left: 15%;
+  background: rgba(255, 215, 160, 0.18);
+  animation-delay: 0s;
+}
+
+.echo-bk2 {
+  width: 80px;
+  height: 80px;
+  top: 60%;
+  right: 20%;
+  background: rgba(255, 200, 140, 0.14);
+  animation-delay: 2s;
+}
+
+.echo-bk3 {
+  width: 100px;
+  height: 100px;
+  bottom: 25%;
+  left: 40%;
+  background: rgba(255, 225, 180, 0.12);
+  animation-delay: 4s;
+}
+
+@keyframes bokehFloat {
+  0%, 100% { opacity: 0.3; transform: translate(0, 0) scale(1); }
+  50% { opacity: 0.6; transform: translate(10px, -15px) scale(1.1); }
+}
+
+.echo-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.echo-particle-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 220, 170, 0.4);
+  animation: particleDrift linear infinite;
+}
+
+@keyframes particleDrift {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+
+.echo-card-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 32px;
+  max-width: 360px;
+  cursor: pointer;
+}
+
+.echo-milestone {
+  font-family: "Noto Serif SC", "PingFang SC", serif;
+  font-size: 13px;
+  color: rgba(255, 220, 180, 0.6);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: echoTextIn 1s ease-out 0.6s forwards;
+}
+
+.echo-divider {
+  width: 32px;
+  height: 1px;
+  background: rgba(255, 220, 180, 0.2);
+  margin: 0 auto 24px;
+  opacity: 0;
+  animation: echoTextIn 1s ease-out 0.8s forwards;
+}
+
+.echo-insight {
+  font-family: "Noto Serif SC", "PingFang SC", serif;
+  font-size: 18px;
+  line-height: 2;
+  color: rgba(255, 235, 205, 0.9);
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: echoTextIn 1.2s ease-out 1s forwards;
+}
+
+.echo-message {
+  font-size: 14px;
+  color: rgba(255, 220, 180, 0.45);
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: echoTextIn 1s ease-out 1.6s forwards;
+}
+
+.echo-exit-hint {
+  font-size: 11px;
+  color: rgba(255, 220, 180, 0.2);
+  margin-top: 48px;
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: echoTextIn 1s ease-out 2.4s forwards;
+}
+
+@keyframes echoTextIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
