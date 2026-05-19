@@ -1,4 +1,4 @@
-<!-- PRD 七 - 历史记录：时间流 + 回响线索 -->
+﻿<!-- PRD 七 - 历史记录：时间流 + 回响线索 -->
 <template>
   <div class="records-page">
     <header class="records-header">
@@ -48,7 +48,7 @@
               class="mini-bubble"
               :class="msg.role === 'user' ? 'mini-user' : 'mini-ai'"
             >
-              {{ msg.content }}
+              {{ msg.text }}
             </div>
           </div>
         </div>
@@ -150,6 +150,30 @@ const threads = computed(() => {
     }
   })
 
+  // Fallback: also connect records under the same linked theme so historical threads remain visible.
+  const byTheme = {}
+  all.forEach(r => {
+    if (!r.linkedThemeId) return
+    if (!byTheme[r.linkedThemeId]) byTheme[r.linkedThemeId] = []
+    byTheme[r.linkedThemeId].push(r)
+  })
+
+  Object.values(byTheme).forEach(group => {
+    if (!Array.isArray(group) || group.length < 2) return
+    group.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+    for (let i = 1; i < group.length; i++) {
+      const prev = group[i - 1]
+      const cur = group[i]
+      if (!edges[prev.id]) edges[prev.id] = new Set()
+      if (!edges[cur.id]) edges[cur.id] = new Set()
+      edges[prev.id].add(cur.id)
+      edges[cur.id].add(prev.id)
+      const key1 = prev.id + '->' + cur.id
+      const key2 = cur.id + '->' + prev.id
+      if (!relMap[key1]) relMap[key1] = 'similar'
+      if (!relMap[key2]) relMap[key2] = 'similar'
+    }
+  })
   // BFS 找连通分量
   const visited = new Set()
   const components = []
@@ -213,9 +237,34 @@ function toggleExpand(id) {
 
 function parseConversation(log) {
   if (!log) return []
-  try { return JSON.parse(log) } catch { return [] }
-}
+  try {
+    const parsed = typeof log === 'string' ? JSON.parse(log) : log
+    const list = Array.isArray(parsed) ? parsed : []
+    const cleaned = []
 
+    for (const item of list) {
+      if (!item || typeof item !== 'object') continue
+      const role = item.role === 'user' ? 'user' : 'assistant'
+      const raw = String(item.content || '')
+        .replace(/---\s*USER MESSAGE (BEGIN|END)\s*---/gi, '')
+        .replace(/---\s*ASSISTANT MESSAGE (BEGIN|END)\s*---/gi, '')
+        .trim()
+      if (!raw) continue
+
+      // Compatibility: some providers return multi-bubble segments joined by |||
+      const parts = raw.split('|||').map(part => part.trim()).filter(Boolean)
+      if (parts.length > 0) {
+        for (const part of parts) cleaned.push({ role, text: part })
+      } else {
+        cleaned.push({ role, text: raw })
+      }
+    }
+
+    return cleaned
+  } catch {
+    return []
+  }
+}
 function parseCognitiveCard(card) {
   if (!card) return ''
   try {
@@ -401,6 +450,9 @@ function resumeConversation(recordId) {
   font-size: 13px;
   line-height: 1.6;
   max-width: 90%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .mini-user {
@@ -542,3 +594,7 @@ function resumeConversation(recordId) {
   line-height: 1.6;
 }
 </style>
+
+
+
+

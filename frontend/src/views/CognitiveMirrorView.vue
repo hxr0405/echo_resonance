@@ -184,9 +184,10 @@ async function refreshSynthesis() {
 }
 
 .mirror-body {
-  padding: 20px 16px 40px;
-  max-width: 600px;
+  padding: 20px 16px 48px;
+  max-width: 680px;
   margin: 0 auto;
+  line-height: 1.75;
 }
 
 /* Loading */
@@ -268,8 +269,11 @@ async function refreshSynthesis() {
 .core-question {
   font-size: 17px;
   color: #333;
-  line-height: 1.7;
+  line-height: 1.8;
   font-weight: 400;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .core-label {
@@ -303,7 +307,9 @@ async function refreshSynthesis() {
 .theme-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 4px 10px;
   margin-bottom: 8px;
 }
 
@@ -315,13 +321,17 @@ async function refreshSynthesis() {
 
 .theme-meta {
   font-size: 11px;
-  color: #bbb;
+  color: #999;
+  white-space: nowrap;
 }
 
 .theme-narrative {
   font-size: 13px;
   color: #666;
-  line-height: 1.7;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Evolution cards */
@@ -342,16 +352,22 @@ async function refreshSynthesis() {
 .evolution-trajectory {
   font-size: 14px;
   color: #333;
-  line-height: 1.6;
+  line-height: 1.75;
   margin-bottom: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .evolution-insight {
   font-size: 13px;
   color: #777;
-  line-height: 1.6;
+  line-height: 1.75;
   padding-top: 8px;
   border-top: 1px solid #f5f5f5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Pattern cards */
@@ -366,13 +382,19 @@ async function refreshSynthesis() {
 .pattern-observation {
   font-size: 14px;
   color: #333;
-  line-height: 1.7;
+  line-height: 1.75;
   font-style: italic;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .pattern-basis {
   font-size: 12px;
-  color: #bbb;
+  color: #999;
   margin-top: 8px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 </style>

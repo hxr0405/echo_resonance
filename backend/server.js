@@ -1,4 +1,4 @@
-// PRD 四 - 核心交互流程的后端支撑
+﻿// PRD 四 - 核心交互流程的后端支撑
 // Express + SQLite(sql.js) + AI决策引擎
 
 const path = require('path');
@@ -75,18 +75,26 @@ async function main() {
         id
       );
 
-      // 存储 AI 回应和匹配结果
+      // Persist relation link independently from AI reply display, so thread view can still work when response is skipped.
+      db.prepare(
+        `UPDATE records SET
+          matchedRecordId = ?, matchRelationType = ?
+        WHERE id = ?`
+      ).run(
+        aiResult.match?.matchedRecord?.id || null,
+        aiResult.match?.relationType || null,
+        id
+      );
+
+      // Store AI response only when this turn should show a reply.
       if (aiResult.response && !aiResult.response.skip) {
         db.prepare(
           `UPDATE records SET
-            aiResponseMode = ?, aiResponseContent = ?,
-            matchedRecordId = ?, matchRelationType = ?
+            aiResponseMode = ?, aiResponseContent = ?
           WHERE id = ?`
         ).run(
           aiResult.response.mode,
           aiResult.response.response,
-          aiResult.match?.matchedRecord?.id || null,
-          aiResult.match?.relationType || null,
           id
         );
 
@@ -537,3 +545,4 @@ main().catch(err => {
   console.error('启动失败:', err);
   process.exit(1);
 });
+

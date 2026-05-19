@@ -843,7 +843,12 @@ async function processRecord(content, record, db) {
   const strategy = getStrategy(perception.density, perception.emotion, perception.intent);
   let matchResult = null;
   if (record.embedding) {
-    matchResult = await matchHistory(record, db);
+    // Use fresh perception anchor immediately instead of waiting for DB write-back.
+    const recordForMatch = {
+      ...record,
+      anchors: perception?.anchor ? JSON.stringify(perception.anchor) : record.anchors,
+    };
+    matchResult = await matchHistory(recordForMatch, db);
   }
 
   // Step 3+4: 生成层 + 质检层
